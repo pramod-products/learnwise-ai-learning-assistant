@@ -506,8 +506,9 @@ app.get("/api/tutor/history", async (req, res) => {
 
 // START BACKEND SERVER
 
-app.listen(3001, () => {
-  console.log(
-    "AI Tutor backend running at http://localhost:3001"
-  );
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
+  
