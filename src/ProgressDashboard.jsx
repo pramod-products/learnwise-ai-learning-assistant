@@ -11,8 +11,8 @@ function ProgressDashboard() {
     async function loadHistory() {
       try {
         const [quizResponse, tutorResponse] = await Promise.all([
-          fetch("http://localhost:3001/api/quiz/history"),
-          fetch("http://localhost:3001/api/tutor/history")
+          fetch("https://learnwise-ai-learning-assistant.onrender.com/api/quiz/history"),
+          fetch("https://learnwise-ai-learning-assistant.onrender.com/api/tutor/history")
         ]);
 
         if (!quizResponse.ok) {

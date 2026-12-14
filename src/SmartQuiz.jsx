@@ -21,7 +21,7 @@ function SmartQuiz() {
     setMistakeSaveStatus("idle");
 
     try {
-      const response = await fetch("http://localhost:3001/api/quiz", {
+      const response = await fetch("https://learnwise-ai-learning-assistant.onrender.com/api/quiz", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ topic }),
@@ -60,7 +60,7 @@ function SmartQuiz() {
     setSaveStatus("saving");
 
     try {
-      const response = await fetch("http://localhost:3001/api/quiz/save", {
+      const response = await fetch("https://learnwise-ai-learning-assistant.onrender.com/api/quiz/save", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

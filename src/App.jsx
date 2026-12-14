@@ -591,7 +591,7 @@ function App() {
     setEvaluationStatus("");
 
     try {
-      const response = await fetch("http://localhost:3001/api/tutor", {
+      const response = await fetch("https://learnwise-ai-learning-assistant.onrender.com/api/tutor", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -635,7 +635,7 @@ function App() {
     const nextAttempt = attemptNumber + 1;
 
     try {
-      const response = await fetch("http://localhost:3001/api/evaluate", {
+      const response = await fetch("https://learnwise-ai-learning-assistant.onrender.com/api/evaluate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
