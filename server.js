@@ -4,11 +4,13 @@ import dotenv from "dotenv";
 import cors from "cors";
 import { GoogleGenAI } from "@google/genai";
 import { createClient } from "@supabase/supabase-js";
+import path from "path";
 
 dotenv.config({ path: ".env.local" });
 
 const app = express();
-
+const __dirname = path.resolve();
+app.use(express.static(path.join(__dirname, "dist")));
 // FRONTEND CONNECTION
 app.use(cors({
   origin: [
@@ -478,7 +480,6 @@ app.post("/api/quiz/save", async (req, res) => {
     });
   }
 });
-
 // STEP 6: FETCH AI TUTOR LEARNING HISTORY
 
 app.get("/api/tutor/history", async (req, res) => {
@@ -508,6 +509,9 @@ app.get("/api/tutor/history", async (req, res) => {
 // START BACKEND SERVER
 
 const PORT = process.env.PORT || 3001;
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
+});
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
