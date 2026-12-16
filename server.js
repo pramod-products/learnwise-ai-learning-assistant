@@ -10,7 +10,9 @@ dotenv.config({ path: ".env.local" });
 
 const app = express();
 const __dirname = path.resolve();
+
 app.use(express.static(path.join(__dirname, "dist")));
+
 // FRONTEND CONNECTION
 app.use(cors({
   origin: [
@@ -19,7 +21,7 @@ app.use(cors({
     "http://localhost:5175",
     "http://localhost:5176",
     "https://learnwise-ai-learning-assistant-1.onrender.com"
-  ]  
+  ]
 }));
 
 app.use(express.json());
@@ -95,7 +97,7 @@ Do not use emojis.
     });
 
   } catch (error) {
-    console.error("Tutor error:", error.message);
+    console.error("Tutor error:", error);
 
     res.status(500).json({
       error: "The AI tutor could not respond. Please try again."
@@ -133,19 +135,22 @@ app.post("/api/evaluate", async (req, res) => {
     const response = await ai.models.generateContent({
       model: MODEL,
       config: {
-        responseMimeType: "application/json"
+        responseMimeType: "application/json",
+        temperature: 0.2
       },
       contents: `
-You are an encouraging Grade 11 CBSE Mathematics tutor.
+You are an expert and encouraging Grade 11 CBSE Mathematics tutor.
+
+Your task is to evaluate a student's mathematical answer accurately.
 
 QUESTION:
 ${doubt}
 
 TOPIC:
-${topic}
+${topic || "Mathematics"}
 
 PREVIOUS HINT:
-${tutorHint}
+${tutorHint || "No previous hint"}
 
 STUDENT'S ANSWER:
 ${studentAnswer}
@@ -153,34 +158,53 @@ ${studentAnswer}
 CURRENT ATTEMPT:
 ${attemptNumber} of 3
 
-Evaluate the student's answer and reasoning carefully.
+MATHEMATICAL EVALUATION INSTRUCTIONS:
 
-RULES:
+1. First solve the original question independently.
+2. Work through the mathematical steps before judging the student's answer.
+3. Check algebraic expressions, equations, fractions, decimals,
+   powers, roots, signs, identities and simplification carefully.
+4. Accept mathematically equivalent answers even if they use
+   different notation or formatting.
+5. For algebra questions, compare the mathematical meaning,
+   not just the appearance of the expressions.
+6. For multi-step solutions, check the reasoning and calculations.
+7. Identify partially correct work and explain what is correct
+   and what needs correction.
+8. Do not assume an answer is wrong simply because it is written
+   differently from your own solution.
+9. Never invent missing steps or claim the student has shown
+   working that they have not provided.
+10. If the question or answer is ambiguous, explain the ambiguity
+    rather than guessing.
+11. Never mark an incorrect answer as correct.
 
-1. If the answer is mathematically correct:
+FEEDBACK RULES:
+
+If the answer is mathematically correct:
 - Set status to "correct".
-- Confirm why it is correct.
+- Explain briefly why it is correct.
 - Give a short appreciation message.
-- Use one or two suitable emojis only in this correct-answer feedback.
+- Use one or two suitable emojis.
 - Attempt 1: "Yay! You got it right! You're a little superstar!"
 - Attempt 2: "Awww, well done! Your effort paid off!"
 - Attempt 3: "You did it! You never gave up. So proud of you!"
 
-2. If incorrect and attempt is 1:
+If incorrect and attempt is 1:
 - Set status to "incorrect".
 - Explain the mistake gently.
 - Give a new guiding hint.
 - Do not reveal the final answer.
 - Do not use emojis.
 
-3. If incorrect and attempt is 2:
+If incorrect and attempt is 2:
 - Set status to "incorrect".
 - Give a stronger, more specific hint.
 - Encourage another attempt.
 - Do not reveal the final answer.
 - Do not use emojis.
 
-4. If incorrect and attempt is 3:
+If incorrect and attempt is 3:
 - Set status to "solution".
 - Reveal the correct answer.
 - Explain the complete solution step by step.
@@ -188,13 +212,13 @@ RULES:
 - Do not use emojis.
 
 IMPORTANT:
-- Accept mathematically equivalent correct answers.
 - Evaluate the actual mathematical meaning.
-- Do not mark a correct answer wrong because of formatting.
+- Accept equivalent correct answers.
 - Explain partially correct answers accurately.
-- Never falsely praise an incorrect answer as correct.
+- Do not mark correct answers wrong because of formatting.
+- Do not falsely praise incorrect answers.
 
-Return ONLY valid JSON:
+Return ONLY valid JSON in this format:
 {
   "status": "correct",
   "feedback": "Your feedback here"
@@ -257,7 +281,7 @@ Return ONLY valid JSON:
     });
 
   } catch (error) {
-    console.error("Evaluation error:", error.message);
+    console.error("Evaluation error:", error);
 
     res.status(500).json({
       error: "Unable to evaluate your answer. Please try again."
@@ -480,6 +504,7 @@ app.post("/api/quiz/save", async (req, res) => {
     });
   }
 });
+
 // STEP 6: FETCH AI TUTOR LEARNING HISTORY
 
 app.get("/api/tutor/history", async (req, res) => {
@@ -509,6 +534,7 @@ app.get("/api/tutor/history", async (req, res) => {
 // START BACKEND SERVER
 
 const PORT = process.env.PORT || 3001;
+
 app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(__dirname, "dist", "index.html"));
 });
@@ -516,4 +542,3 @@ app.get("/{*splat}", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-  
