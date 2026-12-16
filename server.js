@@ -54,6 +54,44 @@ const ai = new GoogleGenAI({ apiKey });
 
 const MODEL = "gemini-3.8-flash";
 
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+
+async function generateWithFallback(request) {
+  const models = [MODEL, FALLBACK_MODEL];
+  let lastError;
+
+  for (const model of models) {
+    try {
+      console.log(`Trying Gemini model: ${model}`);
+
+      return await ai.models.generateContent({
+        ...request,
+        model
+      });
+
+    } catch (error) {
+      lastError = error;
+
+      const message = `${error.status || ""} ${error.message || error}`;
+
+      console.error(`Gemini ${model} failed:`, message);
+
+      const temporaryError =
+        /503|429|500|UNAVAILABLE|RESOURCE_EXHAUSTED|overloaded/i.test(message);
+
+      if (!temporaryError || model === FALLBACK_MODEL) {
+        throw error;
+      }
+
+      console.log("Switching to fallback Gemini model...");
+
+      await new Promise(resolve => setTimeout(resolve, 1500));
+    }
+  }
+
+  throw lastError;
+}
+
 // HELPER TO REMOVE MARKDOWN CODE FENCES
 
 function cleanAIResponse(text) {
@@ -76,7 +114,7 @@ app.post("/api/tutor", async (req, res) => {
       });
     }
 
-    const response = await ai.models.generateContent({
+    const response = await generateWithFallback({
       model: MODEL,
       contents: `
 You are a friendly Grade 11 CBSE Mathematics tutor.
@@ -132,7 +170,7 @@ app.post("/api/evaluate", async (req, res) => {
       });
     }
 
-    const response = await ai.models.generateContent({
+    const response = await generateWithFallback({
       model: MODEL,
       config: {
         responseMimeType: "application/json",
