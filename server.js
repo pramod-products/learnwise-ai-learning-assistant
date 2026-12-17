@@ -11,7 +11,7 @@ dotenv.config({ path: ".env.local" });
 const app = express();
 const __dirname = path.resolve();
 
-app.use(express.static(path.join(__dirname, "dist")));
+
 
 // FRONTEND CONNECTION
 app.use(cors({
