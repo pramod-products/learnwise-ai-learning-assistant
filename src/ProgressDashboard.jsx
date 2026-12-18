@@ -1,4 +1,4 @@
-
+import "./ProgressDashboard.css";
 import { useEffect, useState } from "react";
 
 function ProgressDashboard() {

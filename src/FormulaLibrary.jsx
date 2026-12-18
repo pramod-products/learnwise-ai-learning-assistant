@@ -1088,6 +1088,7 @@ function TopicLesson({ topic, onBack }) {
       </div>
 
       <FormulaXRay lesson={lesson} />
+      <WhatIfExperiment topic={topic} />
       <FormulaDetective lesson={lesson} />
       <PracticeQuestions lesson={lesson} />
     </div>
@@ -1132,8 +1133,8 @@ export default function FormulaLibrary() {
   return (
     <div style={styles.container}>
       <div style={styles.hero}>
-        <span style={styles.tag}>LEARNWISE LEARNING LAB</span>
-        <h2>Formula Intelligence Lab</h2>
+        
+        
         <p>
           Don't just memorise formulas. Understand when to use them,
           why they work and how to apply them.

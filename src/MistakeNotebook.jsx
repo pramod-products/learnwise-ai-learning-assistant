@@ -97,7 +97,7 @@ function MistakeNotebook() {
         color: "#1e293b",
       }}
     >
-      <h2>My Mistake Notebook</h2>
+      
 
       <p>
         Learn from your mistakes. Review incorrect answers,

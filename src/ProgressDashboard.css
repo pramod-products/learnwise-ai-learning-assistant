@@ -1,0 +1,131 @@
+
+/* LEARNWISE — PROFESSIONAL ANALYTICS DASHBOARD */
+
+.progress-dashboard {
+  color: #17233d;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.progress-dashboard h1,
+.progress-dashboard h2,
+.progress-dashboard h3 {
+  color: #17233d;
+  letter-spacing: -0.5px;
+}
+
+.progress-dashboard section {
+  background: #ffffff !important;
+  border: 1px solid #e8edf5 !important;
+  border-radius: 18px !important;
+  padding: 28px !important;
+  margin-bottom: 24px !important;
+  box-shadow: 0 8px 28px rgba(31, 48, 80, 0.045) !important;
+}
+
+.progress-dashboard .metric-card {
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 20px rgba(31, 48, 80, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.progress-dashboard .metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(31, 48, 80, 0.09);
+}
+
+.progress-dashboard .metric-card p {
+  color: #718096;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-dashboard .metric-card h2 {
+  font-size: 34px;
+  font-weight: 750;
+  margin-top: 12px;
+}
+
+.progress-dashboard .dashboard-badge {
+  background: #eef2ff;
+  color: #5145bd;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 650;
+}
+
+.progress-dashboard .chart-card {
+  background: linear-gradient(145deg, #ffffff, #f8faff);
+}
+
+.progress-dashboard .topic-row {
+  background: #f8faff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.progress-dashboard .topic-row strong {
+  color: #253653;
+}
+
+.progress-dashboard .progress-track {
+  height: 12px;
+  background: #e9edf5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-dashboard .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5267e8, #8b72ef);
+  border-radius: 20px;
+}
+
+.progress-dashboard .insight-card {
+  background: #f7f8ff;
+  border: 1px solid #e9eaff;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.progress-dashboard table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+.progress-dashboard th {
+  background: #f5f7fc;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.progress-dashboard td,
+.progress-dashboard th {
+  padding: 16px !important;
+  border-bottom: 1px solid #edf0f5 !important;
+}
+
+.progress-dashboard tr:hover td {
+  background: #fafbff;
+}
+
+@media (max-width: 700px) {
+  .progress-dashboard section {
+    padding: 18px !important;
+  }
+
+  .progress-dashboard .metric-card {
+    padding: 18px;
+  }
+
+  .progress-dashboard table {
+    min-width: 520px;
+  }
+}

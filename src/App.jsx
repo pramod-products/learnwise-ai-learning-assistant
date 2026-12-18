@@ -300,7 +300,7 @@ function AuthScreen({ onClose }) {
       </section>
 
       <p className="lw-auth-footer">
-        Learnwise · Grade 11 CBSE Mathematics
+        Learnwise 
       </p>
     </div>
   );
@@ -757,7 +757,7 @@ function App() {
 
           <div className="student-account">
             <strong>{studentEmail}</strong>
-            <small>Grade 11 · CBSE</small>
+            <small></small>
           </div>
         </div>
       </aside>
@@ -779,9 +779,9 @@ function App() {
           </div>
 
           <div className="topbar-actions">
-            <div className="grade-pill">
-              Grade 11 · Mathematics
-            </div>
+            
+              
+            
 
             <button
               type="button"
